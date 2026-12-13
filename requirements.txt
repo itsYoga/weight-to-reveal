@@ -1,0 +1,10 @@
+torch>=2.1.0
+diffusers>=0.28.0
+transformers>=4.40.0
+accelerate>=0.30.0
+open-clip-torch>=2.24.0
+numpy>=1.24.0
+Pillow>=10.0.0
+fonttools>=4.50.0
+brotli>=1.1.0
+pytest>=8.0.0

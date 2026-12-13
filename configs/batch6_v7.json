@@ -1,0 +1,18 @@
+[
+  {
+    "name": "v7_waves_whale",
+    "args": ["--a", "flowing ocean waves", "--b", "a swimming whale", "--seed", "0", "--strokes", "36", "--stroke-points", "4", "--samples-per-stroke", "16", "--init", "gathered", "--width", "3.2", "--thick", "8.5", "--renderer", "sdf", "--sdf-softmin", "1.0", "--optimizer", "adam", "--curv-rel", "0.0", "--min-len-rel", "0.04", "--min-len", "0.16", "--margin-rel", "0.06", "--bold-weight", "0.85", "--lr", "0.004", "--clip", "0.0", "--sds", "sds", "--t-max", "0.95", "--t-max-end", "0.55", "--template", "sos", "--template-b", "silhouette", "--negative", "sos", "--contrast-w", "1.0", "--contrast-mode", "anchored", "--band-rel", "0.02", "--repel-rel", "0.0", "--short-rel", "0.0", "--leak-rel", "0.12", "--leak-blur", "6.0", "--steps", "1500", "--warmup", "0"]
+  },
+  {
+    "name": "v7_vines_seahorse",
+    "args": ["--a", "curling ivy vines", "--b", "a seahorse", "--seed", "0", "--strokes", "36", "--stroke-points", "4", "--samples-per-stroke", "16", "--init", "gathered", "--width", "3.2", "--thick", "8.5", "--renderer", "sdf", "--sdf-softmin", "1.0", "--optimizer", "adam", "--curv-rel", "0.0", "--min-len-rel", "0.04", "--min-len", "0.16", "--margin-rel", "0.06", "--bold-weight", "0.85", "--lr", "0.004", "--clip", "0.0", "--sds", "sds", "--t-max", "0.95", "--t-max-end", "0.55", "--template", "sos", "--template-b", "silhouette", "--negative", "sos", "--contrast-w", "1.0", "--contrast-mode", "anchored", "--band-rel", "0.02", "--repel-rel", "0.0", "--short-rel", "0.0", "--leak-rel", "0.12", "--leak-blur", "6.0", "--steps", "1500", "--warmup", "0"]
+  },
+  {
+    "name": "v7_coral_octopus",
+    "args": ["--a", "branching sea coral", "--b", "an octopus", "--seed", "0", "--strokes", "36", "--stroke-points", "4", "--samples-per-stroke", "16", "--init", "gathered", "--width", "3.2", "--thick", "8.5", "--renderer", "sdf", "--sdf-softmin", "1.0", "--optimizer", "adam", "--curv-rel", "0.0", "--min-len-rel", "0.04", "--min-len", "0.16", "--margin-rel", "0.06", "--bold-weight", "0.85", "--lr", "0.004", "--clip", "0.0", "--sds", "sds", "--t-max", "0.95", "--t-max-end", "0.55", "--template", "sos", "--template-b", "silhouette", "--negative", "sos", "--contrast-w", "1.0", "--contrast-mode", "anchored", "--band-rel", "0.02", "--repel-rel", "0.0", "--short-rel", "0.0", "--leak-rel", "0.12", "--leak-blur", "6.0", "--steps", "1500", "--warmup", "0"]
+  },
+  {
+    "name": "v7_feathers_swan",
+    "args": ["--a", "delicate feathers", "--b", "a graceful swan", "--seed", "0", "--strokes", "36", "--stroke-points", "4", "--samples-per-stroke", "16", "--init", "gathered", "--width", "3.2", "--thick", "8.5", "--renderer", "sdf", "--sdf-softmin", "1.0", "--optimizer", "adam", "--curv-rel", "0.0", "--min-len-rel", "0.04", "--min-len", "0.16", "--margin-rel", "0.06", "--bold-weight", "0.85", "--lr", "0.004", "--clip", "0.0", "--sds", "sds", "--t-max", "0.95", "--t-max-end", "0.55", "--template", "sos", "--template-b", "silhouette", "--negative", "sos", "--contrast-w", "1.0", "--contrast-mode", "anchored", "--band-rel", "0.02", "--repel-rel", "0.0", "--short-rel", "0.0", "--leak-rel", "0.12", "--leak-blur", "6.0", "--steps", "1500", "--warmup", "0"]
+  }
+]
