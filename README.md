@@ -130,7 +130,7 @@ weight-to-reveal/
 
 ## Acknowledgments
 
-This project builds on insights from differentiable vector sketching and diffusion-guided optical illusions, including *Score Distillation Sampling* (Poole et al.), *Factorized Diffusion* (Geng et al., ECCV 2024), and *Stroke of Surprise* (2026).
+This project builds on insights from differentiable vector sketching and diffusion-guided optical illusions, including *Score Distillation Sampling* (Poole et al.), *Visual Anagrams* (Geng et al., CVPR 2024), *Factorized Diffusion* (Geng et al., ECCV 2024), and *Stroke of Surprise* (Cheng et al., SIGGRAPH 2026).
 
 ---
 
