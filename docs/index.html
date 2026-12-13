@@ -834,7 +834,8 @@
           with annealed temperature \(\tau\). Each branch is guided by a frozen Stable Diffusion model using classic SDS with
           <strong>second-half \(t_{\max}\) annealing</strong> (\(0.95 \to 0.55\)) so early steps establish global silhouette structure while late steps sharpen fine petal/branch geometry.
           To prevent the bold silhouette from leaking into the thin sketch, we weight the bold branch slightly lower (\(w_B = 0.85\)), apply a
-          <strong>low-pass CLIP anti-leak loss</strong> \(\mathcal{L}_{\text{leak}}\), and add <strong style="color: var(--mid);">Gap-Band topology</strong> \(\mathcal{L}_{\text{gap}}\) plus
+          <strong>low-pass CLIP anti-leak loss</strong> \(\mathcal{L}_{\text{leak}}\), and add <strong style="color: var(--mid);">Gap-Band topology</strong> \(\mathcal{L}_{\text{gap}}\)
+          (encouraging nearby strokes to sit in the sweet-spot spacing \((2r_A, 2r_B)\) so they stay separate when thin and fuse cleanly when bold) plus
           min-length &amp; canvas-margin regularizers \(\mathcal{L}_{\text{geo}}\):
         </p>
         <div class="eq-box">
@@ -903,6 +904,11 @@
           <span id="vfCssCode">font-family: "WeightToRevealVF"; font-variation-settings: "wght" 100;</span>
           <span id="vfReading" style="font-family: var(--sans); font-weight: 600; color: var(--ink);">Thin (wght 100)</span>
         </div>
+        <p class="stage-note">
+          <strong>How it's built:</strong> each cubic Bézier stroke is expanded into a fixed-topology rounded capsule at
+          <code>wght=100</code> (\(r_A\)) and <code>wght=900</code> (\(r_B\)) with identical vertex counts, so OpenType <code>gvar</code>
+          interpolates every point linearly along its exact stroke normal inside the browser's native font engine.
+        </p>
       </div>
     </div>
   </section>
