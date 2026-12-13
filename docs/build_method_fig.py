@@ -52,18 +52,30 @@ def render_poly_img(polylines, width_px: float, color=(35, 95, 165), size=256) -
 
 
 def render_init_img(size=256) -> Image.Image:
+    """Match wtr/strokes.py gathered_init: K=36 smooth short cubic Bézier arcs clustered centrally."""
     rng = np.random.default_rng(7)
     img = Image.new("RGB", (size, size), (255, 255, 255))
     draw = ImageDraw.Draw(img)
     colors = [(74, 144, 217), (224, 123, 57), (93, 174, 139)]
-    for i in range(28):
-        x0 = size * (0.30 + 0.40 * rng.random())
-        y0 = size * (0.30 + 0.40 * rng.random())
-        pts = [(x0, y0)]
-        for _ in range(4):
-            x0 += (rng.random() * 2 - 1) * 14
-            y0 += (rng.random() * 2 - 1) * 14
-            pts.append((x0, y0))
+    for i in range(36):
+        cx = size * (0.5 + 0.16 * rng.normal())
+        cy = size * (0.5 + 0.16 * rng.normal())
+        ang = rng.uniform(0, 2 * np.pi)
+        length = size * rng.uniform(0.08, 0.16)
+        bend = size * rng.uniform(-0.04, 0.04)
+        dx, dy = np.cos(ang), np.sin(ang)
+        nx, ny = -dy, dx
+        p0 = (cx - 0.5 * length * dx, cy - 0.5 * length * dy)
+        p3 = (cx + 0.5 * length * dx, cy + 0.5 * length * dy)
+        p1 = (cx - 0.18 * length * dx + bend * nx, cy - 0.18 * length * dy + bend * ny)
+        p2 = (cx + 0.18 * length * dx + bend * nx, cy + 0.18 * length * dy + bend * ny)
+        pts = []
+        for s in range(13):
+            t = s / 12.0
+            mt = 1.0 - t
+            x = mt**3 * p0[0] + 3 * mt**2 * t * p1[0] + 3 * mt * t**2 * p2[0] + t**3 * p3[0]
+            y = mt**3 * p0[1] + 3 * mt**2 * t * p1[1] + 3 * mt * t**2 * p2[1] + t**3 * p3[1]
+            pts.append((float(x), float(y)))
         draw.line(pts, fill=colors[i % 3], width=3, joint="curve")
     return img
 
@@ -182,8 +194,8 @@ def main() -> None:
   <circle cx="736" cy="112" r="11" fill="#fff" stroke="#222" stroke-width="1.8"/>
   <line x1="725" y1="112" x2="747" y2="112" stroke="#222" stroke-width="1.6"/>
   <line x1="736" y1="101" x2="736" y2="123" stroke="#222" stroke-width="1.6"/>
-  <text x="736" y="70" text-anchor="middle" class="math" font-size="11.5">ε ~ N(0, I)</text>
-  <text x="736" y="84" text-anchor="middle" class="math" font-size="11.5">t ~ U(t₀, t₁)</text>
+  <text x="736" y="70" text-anchor="middle" class="math" font-size="11.5">ε ~ N(<tspan font-style="normal">0</tspan>, I)</text>
+  <text x="736" y="84" text-anchor="middle" class="math" font-size="11.5">t ~ U(t<tspan dy="2.5" font-size="8" font-style="normal">0</tspan><tspan dy="-2.5">, t</tspan><tspan dy="2.5" font-size="8" font-style="normal">max</tspan><tspan dy="-2.5">)</tspan></text>
   <line x1="736" y1="88" x2="736" y2="99" stroke="#222" stroke-width="1.3" marker-end="url(#arr-k)"/>
   <line x1="747" y1="112" x2="764" y2="112" stroke="#222" stroke-width="1.8" marker-end="url(#arr-k)"/>
   <rect x="770" y="54" width="116" height="116" fill="#fff" stroke="#4A90D9" stroke-width="2.2"/>
@@ -195,8 +207,8 @@ def main() -> None:
   <line x1="725" y1="266" x2="747" y2="266" stroke="#222" stroke-width="1.6"/>
   <line x1="736" y1="255" x2="736" y2="277" stroke="#222" stroke-width="1.6"/>
   <line x1="736" y1="292" x2="736" y2="279" stroke="#222" stroke-width="1.3" marker-end="url(#arr-k)"/>
-  <text x="736" y="305" text-anchor="middle" class="math" font-size="11.5">ε ~ N(0, I)</text>
-  <text x="736" y="319" text-anchor="middle" class="math" font-size="11.5">t ~ U(t₀, t₁)</text>
+  <text x="736" y="305" text-anchor="middle" class="math" font-size="11.5">ε ~ N(<tspan font-style="normal">0</tspan>, I)</text>
+  <text x="736" y="319" text-anchor="middle" class="math" font-size="11.5">t ~ U(t<tspan dy="2.5" font-size="8" font-style="normal">0</tspan><tspan dy="-2.5">, t</tspan><tspan dy="2.5" font-size="8" font-style="normal">max</tspan><tspan dy="-2.5">)</tspan></text>
   <line x1="747" y1="266" x2="764" y2="266" stroke="#222" stroke-width="1.8" marker-end="url(#arr-k)"/>
   <rect x="770" y="208" width="116" height="116" fill="#fff" stroke="#5DAE8B" stroke-width="2.2"/>
   <image href="{noisy_b_uri}" x="772" y="210" width="112" height="112"/>
@@ -225,9 +237,9 @@ def main() -> None:
 
   <!-- Red Dashed SDS Loss Feedback Arrows -->
   <path d="M 1102 54 L 1102 28 L 736 28 L 736 52" fill="none" stroke="#d9534f" stroke-width="2.2" stroke-dasharray="8,5" marker-end="url(#arr-r)"/>
-  <rect x="852" y="12" width="152" height="26" rx="4" fill="#f5f5f5"/>
+  <rect x="880" y="12" width="96" height="26" rx="4" fill="#f5f5f5"/>
   <text x="928" y="31" text-anchor="middle" class="math" font-size="14.5" fill="#c9302c">
-    L<tspan dy="-5" font-size="9.5" font-style="normal">thin</tspan><tspan dx="-17" dy="8.5" font-size="8.5" font-style="normal">SDS</tspan><tspan dx="3" dy="-3.5"> + L</tspan><tspan dy="3.5" font-size="9.5" font-style="normal">leak</tspan>
+    L<tspan dy="-5" font-size="9.5" font-style="normal">thin</tspan><tspan dx="-17" dy="8.5" font-size="8.5" font-style="normal">SDS</tspan>
   </text>
 
   <path d="M 1102 324 L 1102 350 L 736 350 L 736 326" fill="none" stroke="#d9534f" stroke-width="2.2" stroke-dasharray="8,5" marker-end="url(#arr-r)"/>
