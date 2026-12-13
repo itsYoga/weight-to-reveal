@@ -287,33 +287,37 @@
       margin: 0;
     }
     .w-slider::-webkit-slider-runnable-track {
-      height: 6px;
+      height: 4px;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--thin) 0%, var(--mid) 50%, var(--bold) 100%);
+      background: #e2e0d8;
     }
     .w-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 24px;
-      height: 24px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: var(--ink);
-      border: 3px solid #ffffff;
-      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
-      margin-top: -9px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      box-shadow: 0 1px 4px rgba(20, 20, 19, 0.16);
+      margin-top: -7px;
+      transition: transform 0.12s ease;
+    }
+    .w-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
     }
     .w-slider::-moz-range-track {
-      height: 6px;
+      height: 4px;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--thin) 0%, var(--mid) 50%, var(--bold) 100%);
+      background: #e2e0d8;
     }
     .w-slider::-moz-range-thumb {
-      width: 24px;
-      height: 24px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: var(--ink);
-      border: 3px solid #ffffff;
-      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      box-shadow: 0 1px 4px rgba(20, 20, 19, 0.16);
     }
 
     /* 3-State Strip */
