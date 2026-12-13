@@ -1,0 +1,18 @@
+[
+  {
+    "name": "v7_rose_rabbit",
+    "args": ["--a", "a blooming rose", "--b", "a sitting rabbit", "--seed", "0", "--strokes", "36", "--stroke-points", "4", "--samples-per-stroke", "16", "--init", "gathered", "--width", "3.2", "--thick", "8.5", "--renderer", "sdf", "--sdf-softmin", "1.0", "--optimizer", "adam", "--curv-rel", "0.0", "--min-len-rel", "0.04", "--min-len", "0.16", "--margin-rel", "0.06", "--bold-weight", "0.85", "--lr", "0.004", "--clip", "0.0", "--sds", "sds", "--t-max", "0.95", "--t-max-end", "0.55", "--template", "sos", "--template-b", "silhouette", "--negative", "sos", "--contrast-w", "1.0", "--contrast-mode", "anchored", "--band-rel", "0.02", "--repel-rel", "0.0", "--short-rel", "0.0", "--leak-rel", "0.12", "--leak-blur", "6.0", "--steps", "1200", "--warmup", "0"]
+  },
+  {
+    "name": "v7_web_butterfly",
+    "args": ["--a", "a spider web", "--b", "a butterfly", "--seed", "0", "--strokes", "36", "--stroke-points", "4", "--samples-per-stroke", "16", "--init", "gathered", "--width", "3.2", "--thick", "8.5", "--renderer", "sdf", "--sdf-softmin", "1.0", "--optimizer", "adam", "--curv-rel", "0.0", "--min-len-rel", "0.04", "--min-len", "0.16", "--margin-rel", "0.06", "--bold-weight", "0.85", "--lr", "0.004", "--clip", "0.0", "--sds", "sds", "--t-max", "0.95", "--t-max-end", "0.55", "--template", "sos", "--template-b", "silhouette", "--negative", "sos", "--contrast-w", "1.0", "--contrast-mode", "anchored", "--band-rel", "0.02", "--repel-rel", "0.0", "--short-rel", "0.0", "--leak-rel", "0.12", "--leak-blur", "6.0", "--steps", "1200", "--warmup", "0"]
+  },
+  {
+    "name": "v7_fireworks_crown",
+    "args": ["--a", "fireworks", "--b", "a crown", "--seed", "0", "--strokes", "36", "--stroke-points", "4", "--samples-per-stroke", "16", "--init", "gathered", "--width", "3.2", "--thick", "8.5", "--renderer", "sdf", "--sdf-softmin", "1.0", "--optimizer", "adam", "--curv-rel", "0.0", "--min-len-rel", "0.04", "--min-len", "0.16", "--margin-rel", "0.06", "--bold-weight", "0.85", "--lr", "0.004", "--clip", "0.0", "--sds", "sds", "--t-max", "0.95", "--t-max-end", "0.55", "--template", "sos", "--template-b", "silhouette", "--negative", "sos", "--contrast-w", "1.0", "--contrast-mode", "anchored", "--band-rel", "0.02", "--repel-rel", "0.0", "--short-rel", "0.0", "--leak-rel", "0.12", "--leak-blur", "6.0", "--steps", "1200", "--warmup", "0"]
+  },
+  {
+    "name": "v7_palm_flamingo",
+    "args": ["--a", "a palm tree", "--b", "a flamingo", "--seed", "0", "--strokes", "36", "--stroke-points", "4", "--samples-per-stroke", "16", "--init", "gathered", "--width", "3.2", "--thick", "8.5", "--renderer", "sdf", "--sdf-softmin", "1.0", "--optimizer", "adam", "--curv-rel", "0.0", "--min-len-rel", "0.04", "--min-len", "0.16", "--margin-rel", "0.06", "--bold-weight", "0.85", "--lr", "0.004", "--clip", "0.0", "--sds", "sds", "--t-max", "0.95", "--t-max-end", "0.55", "--template", "sos", "--template-b", "silhouette", "--negative", "sos", "--contrast-w", "1.0", "--contrast-mode", "anchored", "--band-rel", "0.02", "--repel-rel", "0.0", "--short-rel", "0.0", "--leak-rel", "0.12", "--leak-blur", "6.0", "--steps", "1200", "--warmup", "0"]
+  }
+]

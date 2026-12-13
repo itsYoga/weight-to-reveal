@@ -13,12 +13,12 @@
 <p>
   <img src="assets/lotus_cat.png" width="48%" alt="Lotus Flower to Sitting Cat"/>
   &nbsp;
-  <img src="assets/tree_deer.png" width="48%" alt="Bare Tree to Deer"/>
+  <img src="assets/rose_rabbit.png" width="48%" alt="Blooming Rose to Sitting Rabbit"/>
 </p>
 <p>
-  <img src="assets/feathers_swan.png" width="48%" alt="Delicate Feathers to Graceful Swan"/>
+  <img src="assets/tree_deer.png" width="48%" alt="Bare Tree to Deer"/>
   &nbsp;
-  <img src="assets/coral_octopus.png" width="48%" alt="Branching Coral to Octopus"/>
+  <img src="assets/palm_flamingo.png" width="48%" alt="Palm Tree to Flamingo"/>
 </p>
 
 <em>One fixed 2D vector skeleton (36 cubic Bézier curves) transforms into a completely different image purely by uniformly thickening its stroke width—no strokes added, removed, or moved.</em>

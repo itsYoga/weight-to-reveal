@@ -508,89 +508,43 @@
       font-weight: 600;
     }
 
-    /* Variable Font Interactive Playground */
-    .vf-panel {
+    /* 3-Card Core Components Grid inside How It Works */
+    .comp-grid {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .comp-grid > * {
+      min-width: 0;
+    }
+    .comp-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.1rem, 2.8vw, 2rem);
-      box-shadow: var(--shadow-sm);
-    }
-    .vf-stage {
-      background: #ffffff;
-      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      min-height: clamp(220px, 34vw, 320px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      overflow: hidden;
+      padding: 1.15rem 1.2rem;
     }
-    .vf-glyph-display {
-      font-family: "WeightToRevealVF", sans-serif;
-      font-size: clamp(160px, 28vw, 260px);
-      line-height: 1;
-      letter-spacing: 0.04em;
+    .comp-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 0.98rem;
+      font-weight: 700;
       color: var(--ink);
-      font-variation-settings: "wght" 100;
-      font-weight: 100;
-      text-align: center;
-      user-select: text;
-      outline: none;
-      width: 100%;
     }
-    .vf-chips {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-    .vf-chip {
-      min-height: 38px;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-    .vf-chip.active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
-    .vf-controls {
-      margin-top: 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem 1rem;
-    }
-    .vf-slider-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex: 1 1 260px;
-    }
-    .vf-css-bar {
-      margin-top: 1rem;
-      padding: 0.7rem 1rem;
-      background: var(--surface-alt);
-      border-radius: var(--radius-sm);
-      font-family: var(--mono);
-      font-size: 0.82rem;
+    .comp-card p {
+      margin: 0;
+      font-size: 0.9rem;
       color: var(--ink-muted);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
+      line-height: 1.55;
+    }
+    .comp-eq {
+      margin: 0.65rem 0;
+      padding: 0.55rem 0.7rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      text-align: center;
+      font-size: 0.88em;
     }
 
     /* Progress & Notes Grid (1-col mobile, 2-col tablet/desktop) */
@@ -684,6 +638,9 @@
       .gallery-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
+      .comp-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
       .method-scroll img {
         min-width: 0;
         max-width: 100%;
@@ -709,9 +666,9 @@
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
           GitHub Code
         </a>
-        <a href="#varfont" class="pill-btn">Variable Font (wght)</a>
         <a href="#method" class="pill-btn">How It Works</a>
         <a href="#gallery" class="pill-btn">Gallery</a>
+        <a href="#notes" class="pill-btn">Build Notes</a>
       </div>
     </div>
   </section>
@@ -721,7 +678,7 @@
     <div class="wrap">
       <div class="video-card">
         <video autoplay muted playsinline loop controls preload="metadata">
-          <source src="./teaser.mp4?v=7" type="video/mp4">
+          <source src="./teaser.mp4?v=8" type="video/mp4">
         </video>
       </div>
     </div>
@@ -842,8 +799,49 @@
           $$\mathcal{L}(\Gamma) = \mathcal{L}_{\text{SDS}}^{\text{thin}}(I_{r_A}, y_A) + w_B\,\mathcal{L}_{\text{SDS}}^{\text{bold}}(I_{r_B}, y_B) + \lambda_{\text{leak}}\mathcal{L}_{\text{leak}}(G_\sigma * I_{r_A}, y_B) + \lambda_{\text{gap}}\mathcal{L}_{\text{gap}}(\Gamma) + \mathcal{L}_{\text{geo}}(\Gamma)$$
         </div>
         <p>
-          Gradients flow through the shared distance field to update \(\Gamma\) directly with plain <code>Adam</code>, preserving long, fluid cubic Bézier curves that export cleanly to both SVG and OpenType Variable Fonts.
+          Gradients flow through the shared distance field to update \(\Gamma\) directly with plain <code>Adam</code>, preserving long, fluid cubic Bézier curves that export cleanly to SVG.
         </p>
+      </div>
+
+      <div class="comp-grid">
+        <article class="comp-card">
+          <h3 style="color: var(--thin);">1. Unified Distance-Field Soft Rasterizer</h3>
+          <p>
+            Computes one <code>softmin</code>-smoothed unsigned distance field \(d_\Gamma(\mathbf{x})\) per step and thresholds it at \(r_A\) and \(r_B\) with annealed temperature \(\tau: 3.5 \to 0.7\).
+          </p>
+          <div class="comp-eq">
+            $$I_r(\mathbf{x}) = \sigma\!\left(\frac{r - d_\Gamma(\mathbf{x})}{\tau}\right)$$
+          </div>
+          <p>
+            Unlike analytical rasterizers that lose interior gradients once wide strokes merge, this keeps smooth gradients inside fused regions and strictly enforces \(A \subseteq B\).
+          </p>
+        </article>
+
+        <article class="comp-card">
+          <h3 style="color: var(--mid);">2. Topological Gap-Band Loss</h3>
+          <p>
+            For each sample point's nearest non-local inter-stroke gap \(g\), penalizes thin-view clutter (\(g &lt; 2r_A\)) and pushes gaps away from the ragged bold merge boundary (\(g \approx 2r_B\)):
+          </p>
+          <div class="comp-eq">
+            $$\mathcal{L}_{\text{gap}} = \left(\frac{\max(0,\,2r_A - g)}{2r_A}\right)^2 + \exp\!\left(-\frac{(g - 2r_B)^2}{2m^2}\right)$$
+          </div>
+          <p>
+            Encourages nearby strokes to either fuse cleanly into a solid silhouette at \(r_B\) or stay crisply separated.
+          </p>
+        </article>
+
+        <article class="comp-card">
+          <h3 style="color: var(--bold);">3. Low-Pass CLIP Anti-Leak</h3>
+          <p>
+            Because \(A \subseteq B\), the bold silhouette can subtly spoil the thin sketch. We pass \(I_{r_A}\) through a differentiable Gaussian blur \(G_\sigma\) (mimicking squinting from afar) and penalize CLIP's bold-concept probability:
+          </p>
+          <div class="comp-eq">
+            $$\mathcal{L}_{\text{leak}} = P\!\left(y_B \mid G_\sigma * I_{r_A}\right)$$
+          </div>
+          <p>
+            Injected via gradient-norm relative scaling alongside \(w_B = 0.85\) and second-half \(t_{\max}\) annealing (\(0.95 \to 0.55\)).
+          </p>
+        </article>
       </div>
     </div>
   </section>
@@ -872,49 +870,8 @@
     </div>
   </section>
 
-  <!-- Live OpenType Variable Font Playground -->
-  <section class="section" id="varfont">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Live Variable Font (<code>wght</code> Axis)</h2>
-        <p>
-          Not an SVG trick—this is a real compiled OpenType Variable Font (<code>WeightToReveal-VF.woff2</code>).
-          Drag CSS <code>font-weight</code> from <strong>100</strong> to <strong>900</strong> or type <code>A</code>–<code>F</code> below.
-        </p>
-      </div>
-
-      <div class="vf-panel">
-        <div class="vf-chips" id="vfChips"></div>
-
-        <div class="vf-stage">
-          <div id="vfDisplay" class="vf-glyph-display" contenteditable="true" spellcheck="false" aria-label="Live Variable Font text display">A</div>
-        </div>
-
-        <div class="vf-controls">
-          <button id="vfToggle" type="button" class="pill-btn primary" style="min-width: 112px;">Auto-Pulse</button>
-          <div class="vf-slider-wrap">
-            <span style="font-family: var(--mono); font-size: 0.82rem; color: var(--thin); font-weight: 600;">100</span>
-            <input id="vfSlider" class="w-slider" type="range" min="100" max="900" step="1" value="100" aria-label="Variable Font weight axis">
-            <span style="font-family: var(--mono); font-size: 0.82rem; color: var(--bold); font-weight: 600;">900</span>
-          </div>
-          <a href="./WeightToReveal-VF.ttf" download="WeightToReveal-VF.ttf" class="pill-btn">Download .ttf</a>
-        </div>
-
-        <div class="vf-css-bar">
-          <span id="vfCssCode">font-family: "WeightToRevealVF"; font-variation-settings: "wght" 100;</span>
-          <span id="vfReading" style="font-family: var(--sans); font-weight: 600; color: var(--ink);">Thin (wght 100)</span>
-        </div>
-        <p class="stage-note">
-          <strong>How it's built:</strong> each cubic Bézier stroke is expanded into a fixed-topology rounded capsule at
-          <code>wght=100</code> (\(r_A\)) and <code>wght=900</code> (\(r_B\)) with identical vertex counts, so OpenType <code>gvar</code>
-          interpolates every point linearly along its exact stroke normal inside the browser's native font engine.
-        </p>
-      </div>
-    </div>
-  </section>
-
   <!-- Progress & Open Questions -->
-  <section class="section section-band" id="notes">
+  <section class="section" id="notes">
     <div class="wrap">
       <div class="sec-head">
         <h2>Build Notes &amp; Next Experiments</h2>
@@ -944,8 +901,9 @@
         <article class="note-card">
           <h3>4. Next Up: Variable Fonts &amp; 3-Weight Morphs</h3>
           <p>
-            Next experiments include exporting skeletons directly into playable <strong>OpenType Variable Fonts (<code>wght</code> axis)</strong>
-            and testing whether three distinct stroke weights can reveal three different concepts from one path set.
+            Because every illusion is a fixed cubic Bézier skeleton, it can also compile into a real OpenType Variable Font
+            (<a href="./WeightToReveal-VF.ttf" download="WeightToReveal-VF.ttf" style="color: var(--ink); font-weight: 600;">download prototype .ttf</a>).
+            Next experiments focus on glyph-shaped illusions and 3-weight progressions.
           </p>
         </article>
       </div>
@@ -971,7 +929,7 @@
   </p>
 </footer>
 
-<script src="./data.js?v=5"></script>
+<script src="./data.js?v=6"></script>
 <script>
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -1101,67 +1059,6 @@ if (typeof DEMO_ITEMS !== "undefined" && DEMO_ITEMS.length > 0) {
       el.style.visibility = e.target.checked ? "visible" : "hidden";
     });
   });
-
-  // Live OpenType Variable Font Playground controller
-  const vfDisplay = document.getElementById("vfDisplay");
-  const vfSlider = document.getElementById("vfSlider");
-  const vfToggle = document.getElementById("vfToggle");
-  const vfCssCode = document.getElementById("vfCssCode");
-  const vfReading = document.getElementById("vfReading");
-  const vfChips = document.getElementById("vfChips");
-  let vfPlaying = false;
-  let vfPhase = 0;
-
-  if (vfDisplay && vfSlider && vfChips) {
-    const letters = DEMO_ITEMS.map((_, i) => String.fromCharCode(65 + i));
-    const chipSpecs = DEMO_ITEMS.map((it, i) => ({
-      text: letters[i],
-      label: `${letters[i]} · ${it.a.replace(/^(a|an)\s+/i, "")} → ${it.b.replace(/^(a|an)\s+/i, "")}`,
-    }));
-    chipSpecs.push({ text: letters.slice(0, 3).join(""), label: `${letters.slice(0, 3).join("")} · Side-by-side` });
-
-    chipSpecs.forEach((sp, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "vf-chip" + (idx === 0 ? " active" : "");
-      btn.textContent = sp.label;
-      btn.addEventListener("click", () => {
-        vfDisplay.textContent = sp.text;
-        vfChips.querySelectorAll(".vf-chip").forEach((c) => c.classList.remove("active"));
-        btn.classList.add("active");
-      });
-      vfChips.appendChild(btn);
-    });
-
-    function setVfWeight(w) {
-      const wi = Math.round(w);
-      vfSlider.value = wi;
-      vfDisplay.style.fontVariationSettings = `"wght" ${wi}`;
-      vfDisplay.style.fontWeight = String(wi);
-      vfCssCode.textContent = `font-family: "WeightToRevealVF"; font-variation-settings: "wght" ${wi};`;
-      vfReading.textContent = wi < 360 ? `Thin (wght ${wi})` : wi > 640 ? `Bold (wght ${wi})` : `Transition (wght ${wi})`;
-    }
-    setVfWeight(100);
-
-    vfSlider.addEventListener("input", () => {
-      vfPlaying = false;
-      vfToggle.textContent = "Auto-Pulse";
-      setVfWeight(parseFloat(vfSlider.value));
-    });
-    vfToggle.addEventListener("click", () => {
-      vfPlaying = !vfPlaying;
-      vfToggle.textContent = vfPlaying ? "Pause" : "Auto-Pulse";
-    });
-
-    function animateVf() {
-      if (vfPlaying) {
-        vfPhase += 0.015;
-        setVfWeight(100 + 800 * (0.5 - 0.5 * Math.cos(vfPhase)));
-      }
-      requestAnimationFrame(animateVf);
-    }
-    animateVf();
-  }
 
   function animate() {
     if (heroPlaying) {
