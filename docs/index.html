@@ -252,8 +252,7 @@
     }
     .stage-grid > *,
     .strip-grid > *,
-    .gallery-grid > *,
-    .notes-grid > * {
+    .gallery-grid > * {
       min-width: 0;
     }
     .stage-main {
@@ -551,30 +550,6 @@
       font-size: 0.88em;
     }
 
-    /* Progress & Notes Grid (1-col mobile, 2-col tablet/desktop) */
-    .notes-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-    .note-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-    }
-    .note-card h3 {
-      margin: 0 0 0.5rem;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .note-card p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-    }
-
     /* Native Lightbox Dialog */
     dialog.lightbox {
       width: min(96vw, 1360px);
@@ -620,9 +595,6 @@
         padding: 0 1.5rem;
       }
       .gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .notes-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
@@ -672,7 +644,6 @@
         </a>
         <a href="#method" class="pill-btn">How It Works</a>
         <a href="#gallery" class="pill-btn">Gallery</a>
-        <a href="#notes" class="pill-btn">Build Notes</a>
       </div>
     </div>
   </section>
@@ -873,46 +844,6 @@
       <div class="gallery-grid" id="galleryGrid"></div>
     </div>
   </section>
-
-  <!-- Progress & Open Questions -->
-  <section class="section" id="notes">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Build Notes &amp; Next Experiments</h2>
-      </div>
-      <div class="notes-grid">
-        <article class="note-card">
-          <h3>1. Stopping Semantic Leakage</h3>
-          <p>
-            Early runs often leaked the bold silhouette into the thin sketch. Adding a low-pass CLIP anti-leak penalty
-            and balancing thin/bold view weights kept the thin sketches clean while preserving a crisp bold reveal.
-          </p>
-        </article>
-        <article class="note-card">
-          <h3>2. Smooth Cubic Bézier Curves</h3>
-          <p>
-            Moving from dense hatching to 36 direct 4-point cubic Bézier curves rendered through a unified unsigned distance field
-            removed fragmented strokes and unlocked fluid pairs like <em>lotus flower &rarr; sitting cat</em> and <em>bare tree &rarr; deer</em>.
-          </p>
-        </article>
-        <article class="note-card">
-          <h3>3. Honest Visual Checks</h3>
-          <p>
-            Scoring illusions with the same CLIP encoder used during optimization can hide subtle silhouette leakage that human eyes catch immediately.
-            Every piece in the gallery above is visually inspected at both thin and bold weights before selection.
-          </p>
-        </article>
-        <article class="note-card">
-          <h3>4. Next Up: Variable Fonts &amp; 3-Weight Morphs</h3>
-          <p>
-            Because every illusion is a fixed cubic Bézier skeleton, it can also compile into a real OpenType Variable Font
-            (<a href="./WeightToReveal-VF.ttf" download="WeightToReveal-VF.ttf" style="color: var(--ink); font-weight: 600;">download prototype .ttf</a>).
-            Next experiments focus on glyph-shaped illusions and 3-weight progressions.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
 </main>
 
 <!-- Lightbox for Method Pipeline -->
@@ -929,7 +860,8 @@
 <footer>
   <p>
     <strong>Weight to Reveal</strong> · An independent vector graphics side project by YuJia Liang ·
-    <a href="https://github.com/itsYoga/weight-to-reveal" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-strong);">GitHub Repository</a>
+    <a href="https://github.com/itsYoga/weight-to-reveal" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-strong);">GitHub Repository</a> ·
+    <a href="./WeightToReveal-VF.ttf" download="WeightToReveal-VF.ttf" style="color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-strong);">Variable Font (.ttf)</a>
   </p>
 </footer>
 
