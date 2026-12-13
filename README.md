@@ -6,11 +6,7 @@
 
 **YuJia Liang**
 
-[![Project Page](https://img.shields.io/badge/Project_Page-Interactive_Demo-1e5fa8?style=for-the-badge)](https://itsyoga.github.io/weight-to-reveal/)
-[![Variable Font](https://img.shields.io/badge/OpenType_VF-wght_100–900-1b7a5a?style=for-the-badge)](https://itsyoga.github.io/weight-to-reveal/#varfont)
-[![Python](https://img.shields.io/badge/Python-3.10+-3776ab?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=for-the-badge)](./LICENSE)
+[Interactive Project Page](https://itsyoga.github.io/weight-to-reveal/) · [Live Variable Font](https://itsyoga.github.io/weight-to-reveal/#varfont)
 
 <br/>
 
