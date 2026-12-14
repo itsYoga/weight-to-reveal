@@ -10,7 +10,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,500,600,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
@@ -27,27 +28,28 @@
     }
 
     :root {
-      --bg: #fafaf8;
+      --bg: #ffffff;
       --surface: #ffffff;
-      --surface-alt: #f3f2ee;
-      --ink: #141413;
-      --ink-muted: #52524e;
-      --ink-subtle: #787872;
-      --border: #e6e4dd;
-      --border-strong: #d4d1c8;
+      --surface-alt: #f5f5f5;
+      --ink: #363636;
+      --ink-muted: #4a4a4a;
+      --ink-subtle: #7a7a7a;
+      --border: #e5e5e5;
+      --border-strong: #d4d4d4;
+      --link: #3273dc;
       --thin: #1e5fa8;
       --thin-bg: #eef4fb;
       --mid: #c85a17;
       --mid-bg: #fdf2ea;
       --bold: #1b7a5a;
       --bold-bg: #ecf7f2;
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
-      --shadow-sm: 0 1px 3px rgba(20, 20, 19, 0.05), 0 4px 14px rgba(20, 20, 19, 0.04);
-      --shadow-md: 0 8px 30px rgba(20, 20, 19, 0.07);
-      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.08);
+      --display: "Google Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --sans: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --max-w: 960px;
     }
@@ -96,9 +98,9 @@
       padding: clamp(2.25rem, 5vw, 4rem) 0;
     }
     .section-band {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      background: #f5f5f5;
+      border-top: 1px solid #eeeeee;
+      border-bottom: 1px solid #eeeeee;
     }
 
     /* Hero Header */
@@ -123,36 +125,35 @@
     }
     .hero h1 {
       margin: 0 auto;
-      max-width: 19ch;
-      font-family: var(--sans);
-      font-weight: 800;
-      font-size: clamp(2.45rem, 6vw, 4.15rem);
-      line-height: 1.08;
-      letter-spacing: -0.035em;
+      max-width: 22ch;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(2.35rem, 5.5vw, 3.65rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
       color: var(--ink);
     }
     .hero-sub {
-      margin: 0.95rem auto 0;
+      margin: 0.9rem auto 0;
       max-width: 58ch;
-      font-size: clamp(1.06rem, 2.1vw, 1.24rem);
+      font-size: clamp(1.04rem, 2vw, 1.2rem);
       color: var(--ink-muted);
     }
     .author-line {
-      margin-top: 1.25rem;
-      font-size: 1.12rem;
-      font-weight: 600;
+      margin-top: 1.15rem;
+      font-family: var(--display);
+      font-size: 1.2rem;
+      font-weight: 500;
       color: var(--ink);
     }
     .author-link {
-      color: var(--ink);
+      color: var(--link);
       text-decoration: none;
-      border-bottom: 1.5px solid var(--border-strong);
-      padding-bottom: 1px;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      transition: color 0.15s ease;
     }
     .author-link:hover {
-      color: var(--thin);
-      border-bottom-color: var(--thin);
+      color: #1d4ed8;
+      text-decoration: underline;
     }
     .affil-line {
       margin-top: 0.2rem;
@@ -203,12 +204,27 @@
       text-align: center;
       margin-bottom: clamp(1.4rem, 3vw, 2.25rem);
     }
+    .cta-row .pill-btn {
+      background: #363636;
+      color: #ffffff;
+      border-color: #363636;
+      font-family: var(--display);
+      font-weight: 500;
+      min-height: 40px;
+      padding: 0.45rem 1.1rem;
+    }
+    .cta-row .pill-btn:hover {
+      background: #222222;
+      border-color: #222222;
+      color: #ffffff;
+    }
     .sec-head h2 {
       margin: 0;
-      font-family: var(--sans);
+      font-family: var(--display);
       font-weight: 700;
-      font-size: clamp(1.85rem, 3.8vw, 2.55rem);
-      letter-spacing: -0.025em;
+      font-size: clamp(1.75rem, 3.6vw, 2.25rem);
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
     .sec-head p {
       margin: 0.55rem auto 0;
@@ -678,7 +694,7 @@
       border-bottom: none;
     }
     .eval-table tr.row-ours td {
-      background: #f6f4ee;
+      background: #f5f5f5;
       font-weight: 600;
       color: var(--ink);
     }
@@ -692,10 +708,11 @@
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 1rem calc(2rem + env(safe-area-inset-bottom));
+      background: #f5f5f5;
+      border-top: 1px solid #eeeeee;
+      padding: 2.25rem 1rem calc(2.25rem + env(safe-area-inset-bottom));
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--ink-subtle);
     }
     footer p {
@@ -749,15 +766,19 @@
       <p class="hero-sub">
         One fixed 2D vector skeleton that transforms into a completely different image purely by changing its stroke weight.
       </p>
-      <div class="author-line">By <a href="https://yujialiang.com" target="_blank" rel="noopener noreferrer" class="author-link">YuJia Liang</a></div>
+      <div class="author-line"><a href="https://yujialiang.com" target="_blank" rel="noopener noreferrer" class="author-link">YuJia Liang</a></div>
       <div class="cta-row">
-        <a href="#interactive" class="pill-btn primary">Try Interactive Slider</a>
-        <a href="https://github.com/itsYoga/weight-to-reveal" target="_blank" rel="noopener noreferrer" class="pill-btn">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          GitHub Code
+        <a href="#interactive" class="pill-btn">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3h9.05zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8h2.05zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1h9.05z"/></svg>
+          Interactive Demo
         </a>
-        <a href="#method" class="pill-btn">How It Works</a>
+        <a href="https://github.com/itsYoga/weight-to-reveal" target="_blank" rel="noopener noreferrer" class="pill-btn">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          Code
+        </a>
+        <a href="#method" class="pill-btn">Method</a>
         <a href="#gallery" class="pill-btn">Gallery</a>
+        <a href="#optimization" class="pill-btn">Optimization</a>
         <a href="#ablation" class="pill-btn">Ablation</a>
       </div>
     </div>
@@ -1078,7 +1099,7 @@
     <a href="./WeightToReveal-VF.ttf" download="WeightToReveal-VF.ttf" style="color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-strong);">Variable Font (.ttf)</a>
   </p>
   <p style="font-size: 0.78rem; color: var(--ink-subtle);">
-    Inspired by <em>Visual Anagrams</em> (Geng et al., CVPR 2024), <em>Factorized Diffusion</em> (Geng et al., ECCV 2024), and <em>Stroke of Surprise</em> (Cheng et al., SIGGRAPH 2026).
+    Inspired by <em>Visual Anagrams</em> (Geng et al., CVPR 2024), <em>Factorized Diffusion</em> (Geng et al., ECCV 2024), and <em>Stroke of Surprise</em> (Cheng et al., SIGGRAPH 2026). Page aesthetic inspired by <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer" class="author-link">Nerfies</a>.
   </p>
 </footer>
 
