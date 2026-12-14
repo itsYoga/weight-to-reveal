@@ -36,7 +36,7 @@
       --ink-subtle: #7a7a7a;
       --border: #e5e5e5;
       --border-strong: #d4d4d4;
-      --link: #3273dc;
+      --link: hsl(204, 86%, 53%);
       --thin: #1e5fa8;
       --thin-bg: #eef4fb;
       --mid: #c85a17;
@@ -103,69 +103,41 @@
       border-bottom: 1px solid #eeeeee;
     }
 
-    /* Hero Header */
+    /* Hero Header (exact Nerfies proportions) */
     .hero {
-      padding: clamp(2.25rem, 6vw, 4.25rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+      padding: clamp(2.25rem, 5vw, 3.25rem) 0 1.25rem;
       text-align: center;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      margin-bottom: 1.15rem;
     }
     .hero h1 {
       margin: 0 auto;
-      max-width: 22ch;
+      max-width: 100%;
       font-family: var(--display);
-      font-weight: 700;
-      font-size: clamp(2.35rem, 5.5vw, 3.65rem);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
+      font-weight: 600;
+      font-size: clamp(2rem, 4.6vw, 3rem);
+      line-height: 1.125;
+      letter-spacing: -0.015em;
       color: var(--ink);
     }
-    .hero-sub {
-      margin: 0.9rem auto 0;
-      max-width: 58ch;
-      font-size: clamp(1.04rem, 2vw, 1.2rem);
-      color: var(--ink-muted);
-    }
     .author-line {
-      margin-top: 1.15rem;
+      margin-top: 1rem;
       font-family: var(--display);
-      font-size: 1.2rem;
-      font-weight: 500;
+      font-size: 1.25rem;
+      font-weight: 400;
       color: var(--ink);
     }
     .author-link {
       color: var(--link);
       text-decoration: none;
-      transition: color 0.15s ease;
     }
     .author-link:hover {
-      color: #1d4ed8;
       text-decoration: underline;
     }
-    .affil-line {
-      margin-top: 0.2rem;
-      font-size: 0.9rem;
-      color: var(--ink-subtle);
-    }
     .cta-row {
-      margin-top: 1.4rem;
+      margin-top: 1.25rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.6rem;
+      gap: 0.5rem;
     }
     .pill-btn {
       display: inline-flex;
@@ -221,30 +193,36 @@
     .sec-head h2 {
       margin: 0;
       font-family: var(--display);
-      font-weight: 700;
-      font-size: clamp(1.75rem, 3.6vw, 2.25rem);
-      letter-spacing: -0.02em;
+      font-weight: 600;
+      font-size: clamp(1.65rem, 3.2vw, 2rem);
+      line-height: 1.125;
       color: var(--ink);
     }
     .sec-head p {
-      margin: 0.55rem auto 0;
-      max-width: 62ch;
+      margin: 0.6rem auto 0;
+      max-width: 64ch;
       color: var(--ink-muted);
-      font-size: 1.02rem;
+      font-size: 1rem;
     }
 
-    /* Teaser Video Card */
+    /* Teaser Video (clean flat Nerfies style) */
     .video-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: 10px;
       overflow: hidden;
-      box-shadow: var(--shadow-md);
     }
     .video-card video {
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #ffffff;
+    }
+    .teaser-caption {
+      margin: 1.25rem auto 0;
+      max-width: 780px;
+      text-align: center;
+      font-family: var(--display);
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      line-height: 1.45;
+      color: var(--ink-muted);
     }
 
     /* Guaranteed-Visible Square SVG Frame */
@@ -368,12 +346,13 @@
       color: var(--ink-muted);
     }
 
-    /* Overview prose */
+    /* Overview prose (Nerfies is-four-fifths justified abstract) */
     .prose {
       max-width: 760px;
       margin: 0 auto;
-      font-size: clamp(1rem, 1.8vw, 1.06rem);
-      line-height: 1.72;
+      font-size: 1rem;
+      line-height: 1.68;
+      text-align: justify;
       color: var(--ink-muted);
     }
     .prose p {
@@ -611,11 +590,7 @@
       gap: 1.5rem;
     }
     .opt-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 0.9rem;
-      box-shadow: var(--shadow-sm);
+      border-radius: 10px;
       overflow: hidden;
     }
     .opt-card video {
@@ -762,10 +737,7 @@
   <!-- Hero -->
   <section class="hero">
     <div class="wrap">
-      <h1>Weight to Reveal</h1>
-      <p class="hero-sub">
-        One fixed 2D vector skeleton that transforms into a completely different image purely by changing its stroke weight.
-      </p>
+      <h1>Weight to Reveal: Stroke-Weight Semantic Illusions in Vector Graphics</h1>
       <div class="author-line"><a href="https://yujialiang.com" target="_blank" rel="noopener noreferrer" class="author-link">YuJia Liang</a></div>
       <div class="cta-row">
         <a href="#interactive" class="pill-btn">
@@ -793,6 +765,9 @@
         </video>
       </div>
       <p class="video-hint">We recommend watching with sound on.</p>
+      <p class="teaser-caption">
+        <strong>Weight to Reveal</strong> optimizes one fixed 2D vector skeleton so that simply thickening its stroke width transforms one image into another&mdash;no strokes added, removed, or moved.
+      </p>
     </div>
   </section>
 
