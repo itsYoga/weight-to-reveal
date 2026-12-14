@@ -124,24 +124,35 @@
     .hero h1 {
       margin: 0 auto;
       max-width: 19ch;
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(2.05rem, 5.2vw, 3.55rem);
-      line-height: 1.12;
-      letter-spacing: -0.025em;
+      font-family: var(--sans);
+      font-weight: 800;
+      font-size: clamp(2.45rem, 6vw, 4.15rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
       color: var(--ink);
     }
     .hero-sub {
-      margin: 0.85rem auto 0;
+      margin: 0.95rem auto 0;
       max-width: 58ch;
-      font-size: clamp(0.98rem, 2vw, 1.14rem);
+      font-size: clamp(1.06rem, 2.1vw, 1.24rem);
       color: var(--ink-muted);
     }
     .author-line {
       margin-top: 1.25rem;
-      font-size: 1rem;
+      font-size: 1.12rem;
       font-weight: 600;
       color: var(--ink);
+    }
+    .author-link {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--border-strong);
+      padding-bottom: 1px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .author-link:hover {
+      color: var(--thin);
+      border-bottom-color: var(--thin);
     }
     .affil-line {
       margin-top: 0.2rem;
@@ -194,16 +205,16 @@
     }
     .sec-head h2 {
       margin: 0;
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(1.6rem, 3.4vw, 2.25rem);
-      letter-spacing: -0.02em;
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+      letter-spacing: -0.025em;
     }
     .sec-head p {
-      margin: 0.5rem auto 0;
-      max-width: 60ch;
+      margin: 0.55rem auto 0;
+      max-width: 62ch;
       color: var(--ink-muted);
-      font-size: 0.96rem;
+      font-size: 1.02rem;
     }
 
     /* Teaser Video Card */
@@ -576,6 +587,72 @@
       color: var(--ink-muted);
     }
 
+    /* Ablation & Evaluation Table */
+    .ablation-fig {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(0.75rem, 2vw, 1.25rem);
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ablation-fig img {
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      display: block;
+    }
+    .eval-wrap {
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .eval-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 600px;
+    }
+    .eval-table th,
+    .eval-table td {
+      padding: 0.7rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .eval-table th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-subtle);
+      background: var(--bg);
+      font-weight: 700;
+    }
+    .eval-table td.num,
+    .eval-table th.num {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+    }
+    .eval-table tr:last-child td {
+      border-bottom: none;
+    }
+    .eval-table tr.row-ours td {
+      background: #f6f4ee;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .eval-note {
+      margin: 0.75rem auto 0;
+      font-size: 0.82rem;
+      color: var(--ink-subtle);
+      text-align: center;
+      max-width: 72ch;
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -617,7 +694,8 @@
       .comp-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
-      .method-scroll img {
+      .method-scroll img,
+      .ablation-fig img {
         min-width: 0;
         max-width: 100%;
       }
@@ -635,7 +713,7 @@
       <p class="hero-sub">
         One fixed 2D vector skeleton that transforms into a completely different image purely by changing its stroke weight.
       </p>
-      <div class="author-line">By YuJia Liang</div>
+      <div class="author-line">By <a href="https://yujialiang.com" target="_blank" rel="noopener noreferrer" class="author-link">YuJia Liang</a></div>
       <div class="cta-row">
         <a href="#interactive" class="pill-btn primary">Try Interactive Slider</a>
         <a href="https://github.com/itsYoga/weight-to-reveal" target="_blank" rel="noopener noreferrer" class="pill-btn">
@@ -644,6 +722,7 @@
         </a>
         <a href="#method" class="pill-btn">How It Works</a>
         <a href="#gallery" class="pill-btn">Gallery</a>
+        <a href="#ablation" class="pill-btn">Ablation</a>
       </div>
     </div>
   </section>
@@ -844,6 +923,82 @@
       <div class="gallery-grid" id="galleryGrid"></div>
     </div>
   </section>
+
+  <!-- Ablation & Quantitative Evaluation -->
+  <section class="section" id="ablation">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Ablation &amp; Evaluation</h2>
+        <p>Controlled single-seed study on <em>a blooming lotus flower &rarr; a sitting cat</em> (1,200 steps) evaluated with a held-out <code>OpenCLIP ViT-H-14</code> encoder.</p>
+      </div>
+
+      <div class="ablation-fig">
+        <img src="./ablation_v7.svg?v=1" alt="5-column visual ablation comparing Full Method, w/o Anti-Leak, w/o Gap-Band, w/o t_max Anneal, and Bold-Only Baseline" loading="lazy">
+      </div>
+
+      <div class="eval-wrap">
+        <table class="eval-table">
+          <thead>
+            <tr>
+              <th>Variant</th>
+              <th class="num">Sim A (Thin)</th>
+              <th class="num">Sim B (Bold)</th>
+              <th class="num">WeightScore &uarr;</th>
+              <th class="num">AntiLeak<sub>blur</sub> &uarr;</th>
+              <th>Observed Effect</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-ours">
+              <td>Full Method (Ours)</td>
+              <td class="num">0.338</td>
+              <td class="num">0.278</td>
+              <td class="num">1.000</td>
+              <td class="num">+1.000</td>
+              <td>Clean lotus petals &amp; solid fused cat silhouette</td>
+            </tr>
+            <tr>
+              <td>w/o Anti-Leak (\(\lambda_{\text{leak}} = 0\))</td>
+              <td class="num">0.313</td>
+              <td class="num">0.311</td>
+              <td class="num">0.997</td>
+              <td class="num">+0.996</td>
+              <td>Cat ears &amp; tail leak visibly into thin sketch</td>
+            </tr>
+            <tr>
+              <td>w/o Gap-Band (\(\lambda_{\text{gap}} = 0\))</td>
+              <td class="num">0.357</td>
+              <td class="num">0.285</td>
+              <td class="num">1.000</td>
+              <td class="num">+1.000</td>
+              <td>Ragged white hole opens on bold cat's back</td>
+            </tr>
+            <tr>
+              <td>w/o \(t_{\max}\) Anneal (0.95 fixed)</td>
+              <td class="num">0.329</td>
+              <td class="num">0.265</td>
+              <td class="num">1.000</td>
+              <td class="num">+1.000</td>
+              <td>Lower fidelity &amp; softer detail on both views</td>
+            </tr>
+            <tr>
+              <td>Bold-Only Baseline</td>
+              <td class="num">0.195</td>
+              <td class="num">0.284</td>
+              <td class="num">0.000</td>
+              <td class="num">&minus;1.000</td>
+              <td>Reads as cat outline even at thin weight</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="eval-note">
+        Metrics computed with a held-out <code>OpenCLIP ViT-H-14 (laion2b_s32b_b79k)</code> model never used during optimization.
+        \(\text{WeightScore} = \min\!\big(P(y_A \mid I_{r_A}),\, P(y_B \mid I_{r_B})\big)\);
+        \(\text{AntiLeak}_{\text{blur}} = P(y_A \mid G_\sigma * I_{r_A}) - P(y_B \mid G_\sigma * I_{r_A})\).
+      </p>
+    </div>
+  </section>
 </main>
 
 <!-- Lightbox for Method Pipeline -->
@@ -859,7 +1014,7 @@
 
 <footer>
   <p>
-    <strong>Weight to Reveal</strong> · An independent vector graphics side project by YuJia Liang ·
+    <strong>Weight to Reveal</strong> · An independent vector graphics side project by <a href="https://yujialiang.com" target="_blank" rel="noopener noreferrer" class="author-link">YuJia Liang</a> ·
     <a href="https://github.com/itsYoga/weight-to-reveal" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-strong);">GitHub Repository</a> ·
     <a href="./WeightToReveal-VF.ttf" download="WeightToReveal-VF.ttf" style="color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-strong);">Variable Font (.ttf)</a>
   </p>

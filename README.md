@@ -4,7 +4,7 @@
 
 ### Semantic Vector Illusions via Differentiable Stroke-Weight Topology
 
-**YuJia Liang**
+[**YuJia Liang**](https://yujialiang.com)
 
 [Interactive Project Page](https://itsyoga.github.io/weight-to-reveal/) · [Live Variable Font](https://itsyoga.github.io/weight-to-reveal/#varfont)
 

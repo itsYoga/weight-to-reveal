@@ -72,6 +72,7 @@ def add_relative_regularisers(
     g: torch.Tensor,
     leak_model,
     ratio: float,
+    leak_model_c=None,
 ) -> dict[str, float]:
     """Scale each geometric/anti-leak gradient relative to the SDS gradient norm."""
     xy = strokes.sample_pixels(size=SIZE, samples_per_stroke=args.samples_per_stroke)
@@ -80,7 +81,11 @@ def add_relative_regularisers(
     terms: list[tuple[str, float, torch.Tensor]] = []
 
     if args.band_rel > 0:
-        terms.append(("gap_band", float(args.band_rel), gap_band_loss(xy, r_thin, r_bold, args.band_margin)))
+        gb = gap_band_loss(xy, r_thin, r_bold, args.band_margin)
+        if args.c:
+            r_c = r_thin * float(args.thick_c)
+            gb = 0.5 * (gb + gap_band_loss(xy, r_bold, r_c, args.band_margin))
+        terms.append(("gap_band", float(args.band_rel), gb))
     if args.repel_rel > 0:
         terms.append(("repel", float(args.repel_rel), repulsion_loss(xy, d0=args.repel_d0 * float(args.width))))
     if args.short_rel > 0:
@@ -92,18 +97,23 @@ def add_relative_regularisers(
     if args.margin_rel > 0:
         terms.append(("margin", float(args.margin_rel), margin_loss(strokes.points, limit=float(args.margin_limit))))
     if args.leak_rel > 0 and leak_model is not None:
-        # Render thin view at 256x256 (CLIP resizes to 224x224 anyway) -> 4x faster leak pass
+        # Render at 256x256 (CLIP resizes to 224x224 anyway) -> 4x faster leak pass
         leak_size = 256
         scale = leak_size / float(SIZE)
         xy_leak = strokes.sample_pixels(size=leak_size, samples_per_stroke=args.samples_per_stroke)
         tau = anneal_tau(ratio, args.sdf_tau0, args.sdf_tau1, args.sdf_anneal) * scale
-        thin_ink = render_sdf_views(xy_leak, [r_thin * scale], size=leak_size, tau=tau, softmin_beta=args.sdf_softmin)[0]
-        p_b = leak_model.prob_b(ink_to_rgb(thin_ink), blur_sigma=float(args.leak_blur) * scale)
+        leak_radii = [r_thin * scale] + ([r_bold * scale] if (args.c and leak_model_c is not None) else [])
+        leak_inks = render_sdf_views(xy_leak, leak_radii, size=leak_size, tau=tau, softmin_beta=args.sdf_softmin)
+        p_b = leak_model.prob_b(ink_to_rgb(leak_inks[0]), blur_sigma=float(args.leak_blur) * scale)
         rel_w = float(args.leak_rel)
         if args.leak_adaptive:
             pv = float(p_b.detach().clamp(0.0, 0.99))
             rel_w = rel_w * min(5.0, pv / max(1.0 - pv, 1e-3))
-        terms.append(("leak", rel_w, torch.relu(p_b - float(args.leak_margin)).pow(2)))
+        leak_term = torch.relu(p_b - float(args.leak_margin)).pow(2)
+        if args.c and leak_model_c is not None and len(leak_inks) > 1:
+            p_c = leak_model_c.prob_b(ink_to_rgb(leak_inks[1]), blur_sigma=float(args.leak_blur) * scale)
+            leak_term = 0.5 * (leak_term + torch.relu(p_c - float(args.leak_margin)).pow(2))
+        terms.append(("leak", rel_w, leak_term))
 
     gn = g.norm()
     stats: dict[str, float] = {}
@@ -127,21 +137,32 @@ def run(args) -> dict:
 
     guide = FakeGuidance(dev) if args.fake_sds else DiffusionGuidance(dev)
     leak_model = None
+    leak_model_c = None
     if args.leak_rel > 0:
         leak_model = FakeLeak() if args.fake_sds else LowPassClipLeak(dev, args.a, args.b)
+        if args.c:
+            leak_model_c = FakeLeak() if args.fake_sds else LowPassClipLeak(dev, args.b, args.c)
 
     tpl_a = TEMPLATES_A[args.template]
     tpl_b = tpl_a if args.template_b == "same" else TEMPLATES_B[args.template_b]
-    prompts = [tpl_a.format(args.a), tpl_b.format(args.b)] + ([tpl_b.format(args.c)] if args.c else [])
+    if args.c:
+        # 3-phase: Thin A (line) -> Medium B (medium line) -> Bold C (solid silhouette)
+        prompts = [tpl_a.format(args.a), tpl_a.format(args.b), tpl_b.format(args.c)]
+    else:
+        prompts = [tpl_a.format(args.a), tpl_b.format(args.b)]
     neg_str = DEFAULT_NEGATIVE if args.negative == "sos" else (args.negative or "")
     pos_emb = guide.encode_text(prompts)
     neg_emb = guide.encode_text([neg_str] * len(prompts))
 
     contrast_emb, contrast_w = None, None
     if args.contrast_w > 0:
-        others = [tpl_a.format(args.b)] + [tpl_b.format(args.a)] * (len(prompts) - 1)
+        if args.c:
+            others = [tpl_a.format(args.b), tpl_a.format(args.c), tpl_b.format(args.a)]
+            cw_list = [float(args.contrast_w), float(args.contrast_w), float(args.contrast_w) if args.contrast_all else 0.0]
+        else:
+            others = [tpl_a.format(args.b), tpl_b.format(args.a)]
+            cw_list = [float(args.contrast_w), float(args.contrast_w) if args.contrast_all else 0.0]
         contrast_emb = guide.encode_text(others)
-        cw_list = [float(args.contrast_w)] + [float(args.contrast_w) if args.contrast_all else 0.0] * (len(prompts) - 1)
         contrast_w = torch.tensor(cw_list, device=dev)
 
     if args.init == "contour_b":
@@ -186,7 +207,13 @@ def run(args) -> dict:
         try:
             xy = strokes.sample_pixels(size=SIZE, samples_per_stroke=args.samples_per_stroke)
             views = render_views(xy, args, ratio)
-            if warm and args.warmup_target == "bold" and len(views) > 1:
+            if args.single_view == "thin":
+                idx = [0]
+                imgs = [ink_to_rgb(views[0])]
+            elif args.single_view == "bold" and len(views) > 1:
+                idx = [1]
+                imgs = [ink_to_rgb(views[1])]
+            elif warm and args.warmup_target == "bold" and len(views) > 1:
                 idx = [1]
                 imgs = [ink_to_rgb(views[1])]
             elif warm and args.warmup_target == "thin":
@@ -195,46 +222,75 @@ def run(args) -> dict:
             else:
                 idx = list(range(len(views)))
                 imgs = [ink_to_rgb(v) for v in views]
-            lat = guide.encode_image(torch.stack(imgs))
-            ii = torch.tensor(idx, device=dev)
             # Anneal t_max down in the second half so fine artistic details lock in without late-stage noise
             t_max_cur = args.t_max
             if args.t_max_end > 0 and args.t_max_end < args.t_max and ratio > 0.4:
                 frac = (ratio - 0.4) / 0.6
                 t_max_cur = args.t_max - frac * (args.t_max - args.t_max_end)
-            losses_v = guide.loss(
-                lat, pos_emb[ii], neg_emb[ii],
-                guidance=args.guidance, method=args.sds, t_range=(args.t_min, t_max_cur),
-                contrast_emb=None if contrast_emb is None else contrast_emb[ii],
-                contrast_w=None if contrast_w is None else contrast_w[ii],
-                contrast_mode=args.contrast_mode,
-                per_view=True,
+            low_vram_chunk = (
+                dev.type == "cuda"
+                and len(imgs) >= 3
+                and (torch.cuda.get_device_properties(dev).total_memory < 20 * 1024**3)
             )
-            loss = losses_v.sum()
             curv = strokes.curvature_loss()
-            finite = bool(torch.isfinite(loss))
             reg_stats: dict[str, float] = {}
-            if finite:
-                if args.balance_views and len(idx) > 1:
-                    # Perimeter-balanced gradient: prevent thin view's larger exposed perimeter from overpowering bold silhouette
-                    g_total = torch.zeros_like(strokes.points)
-                    norms = []
-                    for vi in range(len(idx)):
-                        (gv,) = torch.autograd.grad(losses_v[vi], strokes.points, retain_graph=vi < len(idx) - 1)
-                        nv = gv.norm()
-                        if bool(torch.isfinite(nv)) and float(nv) > 0:
-                            w_v = 1.0 if idx[vi] == 0 else float(args.bold_weight)
-                            g_total.add_(gv * (w_v / nv))
-                            norms.append(float(nv))
-                    if norms:
-                        g_total.mul_(sum(norms) / len(norms))
-                    strokes.points.grad = g_total
-                else:
-                    loss.backward()
+            if low_vram_chunk and not args.balance_views:
+                # Exact gradient accumulation one view at a time: cuts 3-phase VRAM from ~16.5GB -> ~7.5GB (fits 15GB T4)
+                total_loss_val = 0.0
+                finite = True
+                for vi in range(len(idx)):
+                    lat_v = guide.encode_image(imgs[vi].unsqueeze(0))
+                    ii_v = torch.tensor([idx[vi]], device=dev)
+                    lv = guide.loss(
+                        lat_v, pos_emb[ii_v], neg_emb[ii_v],
+                        guidance=args.guidance, method=args.sds, t_range=(args.t_min, t_max_cur),
+                        contrast_emb=None if contrast_emb is None else contrast_emb[ii_v],
+                        contrast_w=None if contrast_w is None else contrast_w[ii_v],
+                        contrast_mode=args.contrast_mode,
+                        per_view=False,
+                    )
+                    if not bool(torch.isfinite(lv)):
+                        finite = False
+                        break
+                    total_loss_val += float(lv.detach())
+                    lv.backward(retain_graph=vi < len(idx) - 1)
+                loss = torch.tensor(total_loss_val, device=dev)
                 g = strokes.points.grad
-                finite = g is not None and bool(torch.isfinite(g).all())
+                finite = finite and g is not None and bool(torch.isfinite(g).all())
+            else:
+                lat = guide.encode_image(torch.stack(imgs))
+                ii = torch.tensor(idx, device=dev)
+                losses_v = guide.loss(
+                    lat, pos_emb[ii], neg_emb[ii],
+                    guidance=args.guidance, method=args.sds, t_range=(args.t_min, t_max_cur),
+                    contrast_emb=None if contrast_emb is None else contrast_emb[ii],
+                    contrast_w=None if contrast_w is None else contrast_w[ii],
+                    contrast_mode=args.contrast_mode,
+                    per_view=True,
+                )
+                loss = losses_v.sum()
+                finite = bool(torch.isfinite(loss))
+                if finite:
+                    if args.balance_views and len(idx) > 1:
+                        # Perimeter-balanced gradient: prevent thin view's larger exposed perimeter from overpowering bold silhouette
+                        g_total = torch.zeros_like(strokes.points)
+                        norms = []
+                        for vi in range(len(idx)):
+                            (gv,) = torch.autograd.grad(losses_v[vi], strokes.points, retain_graph=vi < len(idx) - 1)
+                            nv = gv.norm()
+                            if bool(torch.isfinite(nv)) and float(nv) > 0:
+                                w_v = 1.0 if idx[vi] == 0 else float(args.bold_weight)
+                                g_total.add_(gv * (w_v / nv))
+                                norms.append(float(nv))
+                        if norms:
+                            g_total.mul_(sum(norms) / len(norms))
+                        strokes.points.grad = g_total
+                    else:
+                        loss.backward()
+                    g = strokes.points.grad
+                    finite = g is not None and bool(torch.isfinite(g).all())
             if finite and not warm:
-                reg_stats = add_relative_regularisers(strokes, args, g, leak_model, ratio)
+                reg_stats = add_relative_regularisers(strokes, args, g, leak_model, ratio, leak_model_c=leak_model_c)
             elif finite and warm and args.curv_rel > 0:
                 (gc,) = torch.autograd.grad(strokes.curvature_loss(), strokes.points)
                 nc, gn = gc.norm(), g.norm()
@@ -296,6 +352,8 @@ def run(args) -> dict:
     atomic_save({"points": strokes.points.detach().cpu(), "args": vars(args), "step": step}, out / "strokes.pt")
     strokes.to_svg(float(args.width), size=SIZE, path=out / "thin.svg")
     strokes.to_svg(float(args.width) * float(args.thick), size=SIZE, path=out / "bold.svg")
+    if args.c:
+        strokes.to_svg(float(args.width) * float(args.thick_c), size=SIZE, path=out / "bold_c.svg")
     write_json(out / "log.json", log)
     status = {
         "state": "done" if stop_reason == "finished" else "stopped",
@@ -316,6 +374,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--a", default="a flower")
     p.add_argument("--b", default="a cat")
     p.add_argument("--c", default="")
+    p.add_argument("--single-view", choices=["none", "thin", "bold"], default="none")
     p.add_argument("--strokes", type=int, default=32)
     p.add_argument("--stroke-points", type=int, default=6)
     p.add_argument("--samples-per-stroke", type=int, default=16)
