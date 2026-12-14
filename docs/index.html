@@ -624,22 +624,26 @@
       border-bottom: 1px solid var(--border);
     }
     .eval-table th {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-subtle);
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
       background: var(--bg);
-      font-weight: 700;
+      font-weight: 600;
       white-space: nowrap;
     }
     .eval-table td:first-child {
       white-space: nowrap;
     }
-    .eval-table td.num,
     .eval-table th.num {
       text-align: right;
-      font-family: var(--mono);
-      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .eval-table td.num {
+      text-align: right;
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.88rem;
       white-space: nowrap;
     }
     .eval-table tr:last-child td {
