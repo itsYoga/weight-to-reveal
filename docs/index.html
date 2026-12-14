@@ -49,7 +49,7 @@
       --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --serif: "Newsreader", Georgia, "Times New Roman", serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --max-w: 1080px;
+      --max-w: 1180px;
     }
 
     *, *::before, *::after {
@@ -587,17 +587,19 @@
       color: var(--ink-muted);
     }
 
-    /* Optimization Process Grid */
+    /* Optimization Process Grid (full-width stacked cards for large, crisp viewing) */
     .opt-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.25rem;
+      gap: 1.5rem;
+      max-width: 980px;
+      margin: 0 auto;
     }
     .opt-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0.75rem;
+      border-radius: var(--radius-lg);
+      padding: 0.9rem;
       box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
@@ -729,9 +731,6 @@
       }
       .comp-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .opt-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .method-scroll img,
       .ablation-fig img {
@@ -973,12 +972,12 @@
       <div class="opt-grid">
         <div class="opt-card">
           <video autoplay muted playsinline loop controls preload="metadata">
-            <source src="./opt_lotus_cat.mp4?v=1" type="video/mp4">
+            <source src="./opt_lotus_cat.mp4?v=2" type="video/mp4">
           </video>
         </div>
         <div class="opt-card">
           <video autoplay muted playsinline loop controls preload="metadata">
-            <source src="./opt_rose_rabbit.mp4?v=1" type="video/mp4">
+            <source src="./opt_rose_rabbit.mp4?v=2" type="video/mp4">
           </video>
         </div>
       </div>
