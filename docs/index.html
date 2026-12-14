@@ -624,18 +624,23 @@
       border-bottom: 1px solid var(--border);
     }
     .eval-table th {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--ink-subtle);
       background: var(--bg);
       font-weight: 700;
+      white-space: nowrap;
+    }
+    .eval-table td:first-child {
+      white-space: nowrap;
     }
     .eval-table td.num,
     .eval-table th.num {
       text-align: right;
       font-family: var(--mono);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+      white-space: nowrap;
     }
     .eval-table tr:last-child td {
       border-bottom: none;
@@ -974,7 +979,7 @@
               <td>Ragged white hole opens on bold cat's back</td>
             </tr>
             <tr>
-              <td>w/o \(t_{\max}\) Anneal (0.95 fixed)</td>
+              <td>w/o \(t_{\max}\) Anneal</td>
               <td class="num">0.329</td>
               <td class="num">0.265</td>
               <td class="num">1.000</td>
