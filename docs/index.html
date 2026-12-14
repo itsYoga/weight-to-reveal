@@ -38,6 +38,34 @@
     }
     .publication-title {
       font-family: 'Google Sans', sans-serif;
+      font-weight: 500 !important;
+      font-size: clamp(2.2rem, 4.8vw, 3.35rem) !important;
+      line-height: 1.15 !important;
+    }
+    .publication-links .button {
+      background-color: #ffffff;
+      color: #363636;
+      border-color: #dbdbdb;
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 500;
+      padding-left: 1.15em;
+      padding-right: 1.15em;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .publication-links .button:hover {
+      background-color: #f9f9f9;
+      border-color: #b5b5b5;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+    .teaser-video-box {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.09), 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+    .teaser-video-box video {
+      display: block;
+      width: 100%;
     }
     .publication-authors {
       font-family: 'Google Sans', sans-serif;
@@ -427,38 +455,38 @@
           <div class="column has-text-centered">
             <div class="publication-links">
               <span class="link-block">
-                <a href="#interactive" class="external-link button is-normal is-rounded is-dark">
+                <a href="#interactive" class="external-link button is-normal is-rounded">
                   <span class="icon"><i class="fas fa-sliders"></i></span>
                   <span>Interactive Demo</span>
                 </a>
               </span>
               <span class="link-block">
                 <a href="https://github.com/itsYoga/weight-to-reveal" target="_blank" rel="noopener noreferrer"
-                   class="external-link button is-normal is-rounded is-dark">
+                   class="external-link button is-normal is-rounded">
                   <span class="icon"><i class="fab fa-github"></i></span>
                   <span>Code</span>
                 </a>
               </span>
               <span class="link-block">
-                <a href="#method" class="external-link button is-normal is-rounded is-dark">
+                <a href="#method" class="external-link button is-normal is-rounded">
                   <span class="icon"><i class="fas fa-diagram-project"></i></span>
                   <span>Method</span>
                 </a>
               </span>
               <span class="link-block">
-                <a href="#gallery" class="external-link button is-normal is-rounded is-dark">
+                <a href="#gallery" class="external-link button is-normal is-rounded">
                   <span class="icon"><i class="fas fa-images"></i></span>
                   <span>Gallery</span>
                 </a>
               </span>
               <span class="link-block">
-                <a href="#optimization" class="external-link button is-normal is-rounded is-dark">
+                <a href="#optimization" class="external-link button is-normal is-rounded">
                   <span class="icon"><i class="fas fa-play"></i></span>
                   <span>Optimization</span>
                 </a>
               </span>
               <span class="link-block">
-                <a href="#ablation" class="external-link button is-normal is-rounded is-dark">
+                <a href="#ablation" class="external-link button is-normal is-rounded">
                   <span class="icon"><i class="fas fa-chart-bar"></i></span>
                   <span>Ablation</span>
                 </a>
@@ -476,9 +504,11 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <video id="teaser" autoplay muted loop playsinline controls width="100%" style="border-radius: 10px;">
-        <source src="./teaser.mp4?v=10" type="video/mp4">
-      </video>
+      <div class="teaser-video-box">
+        <video id="teaser" autoplay muted loop playsinline controls width="100%">
+          <source src="./teaser.mp4?v=10" type="video/mp4">
+        </video>
+      </div>
       <p class="has-text-centered is-size-6 has-text-grey mt-2 mb-4">
         <i class="fas fa-volume-up"></i> We recommend watching the video with sound on
       </p>
