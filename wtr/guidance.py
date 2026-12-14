@@ -89,7 +89,7 @@ class DiffusionGuidance(nn.Module):
         if rgb.shape[-1] != self.res:
             rgb = F.interpolate(rgb, size=(self.res, self.res), mode="bilinear", antialias=True, align_corners=False)
         with torch.autocast("cuda", dtype=torch.float16, enabled=self.autocast):
-            lat = self.vae.encode(2.0 * rgb - 1.0).latent_dist.sample() * self.scale
+            lat = self.vae.encode(2.0 * rgb - 1.0).latent_dist.mean * self.scale
         return lat.float()
 
     def _unet_pred(self, noisy: torch.Tensor, t: torch.Tensor, emb: torch.Tensor, chunk: int = 8) -> torch.Tensor:
@@ -110,10 +110,14 @@ class DiffusionGuidance(nn.Module):
         contrast_w: torch.Tensor | None = None,
         contrast_mode: str = "anchored",
         per_view: bool = False,
+        shared_t: bool = True,
     ) -> torch.Tensor:
         b = latents.shape[0]
         lo, hi = t_range
-        t = torch.randint(int(self.T * lo), int(self.T * hi), (b,), device=self.device)
+        if shared_t and b > 1:
+            t = torch.randint(int(self.T * lo), int(self.T * hi), (1,), device=self.device).expand(b)
+        else:
+            t = torch.randint(int(self.T * lo), int(self.T * hi), (b,), device=self.device)
         noise = torch.randn_like(latents)
         noisy = self.scheduler.add_noise(latents.detach(), noise, t)
         w = (1.0 - self.alphas[t]).view(-1, 1, 1, 1)

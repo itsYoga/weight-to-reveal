@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 import time
 import traceback
@@ -104,14 +105,17 @@ def add_relative_regularisers(
         tau = anneal_tau(ratio, args.sdf_tau0, args.sdf_tau1, args.sdf_anneal) * scale
         leak_radii = [r_thin * scale] + ([r_bold * scale] if (args.c and leak_model_c is not None) else [])
         leak_inks = render_sdf_views(xy_leak, leak_radii, size=leak_size, tau=tau, softmin_beta=args.sdf_softmin)
-        p_b = leak_model.prob_b(ink_to_rgb(leak_inks[0]), blur_sigma=float(args.leak_blur) * scale)
+        sigmas: float | tuple[float, ...] = float(args.leak_blur) * scale
+        if getattr(args, "leak_blur2", 0.0) > 0:
+            sigmas = (float(args.leak_blur) * scale, float(args.leak_blur2) * scale)
+        p_b = leak_model.prob_b(ink_to_rgb(leak_inks[0]), blur_sigma=sigmas)
         rel_w = float(args.leak_rel)
         if args.leak_adaptive:
             pv = float(p_b.detach().clamp(0.0, 0.99))
             rel_w = rel_w * min(5.0, pv / max(1.0 - pv, 1e-3))
         leak_term = torch.relu(p_b - float(args.leak_margin)).pow(2)
         if args.c and leak_model_c is not None and len(leak_inks) > 1:
-            p_c = leak_model_c.prob_b(ink_to_rgb(leak_inks[1]), blur_sigma=float(args.leak_blur) * scale)
+            p_c = leak_model_c.prob_b(ink_to_rgb(leak_inks[1]), blur_sigma=sigmas)
             leak_term = 0.5 * (leak_term + torch.relu(p_c - float(args.leak_margin)).pow(2))
         terms.append(("leak", rel_w, leak_term))
 
@@ -139,15 +143,17 @@ def run(args) -> dict:
     leak_model = None
     leak_model_c = None
     if args.leak_rel > 0:
-        leak_model = FakeLeak() if args.fake_sds else LowPassClipLeak(dev, args.a, args.b)
+        leak_scale = float(args.leak_scale) if getattr(args, "leak_scale", 0.0) > 0 else None
+        leak_model = FakeLeak() if args.fake_sds else LowPassClipLeak(dev, args.a, args.b, temp_scale=leak_scale)
         if args.c:
-            leak_model_c = FakeLeak() if args.fake_sds else LowPassClipLeak(dev, args.b, args.c)
+            leak_model_c = FakeLeak() if args.fake_sds else LowPassClipLeak(dev, args.b, args.c, temp_scale=leak_scale)
 
     tpl_a = TEMPLATES_A[args.template]
     tpl_b = tpl_a if args.template_b == "same" else TEMPLATES_B[args.template_b]
     if args.c:
-        # 3-phase: Thin A (line) -> Medium B (medium line) -> Bold C (solid silhouette)
-        prompts = [tpl_a.format(args.a), tpl_a.format(args.b), tpl_b.format(args.c)]
+        # 3-phase: Thin A (line) -> Medium B (bold_ink / line) -> Bold C (solid silhouette)
+        tpl_mid = tpl_a if getattr(args, "template_mid", "bold_ink") == "same" else TEMPLATES_B[args.template_mid]
+        prompts = [tpl_a.format(args.a), tpl_mid.format(args.b), tpl_b.format(args.c)]
     else:
         prompts = [tpl_a.format(args.a), tpl_b.format(args.b)]
     neg_str = DEFAULT_NEGATIVE if args.negative == "sos" else (args.negative or "")
@@ -157,7 +163,7 @@ def run(args) -> dict:
     contrast_emb, contrast_w = None, None
     if args.contrast_w > 0:
         if args.c:
-            others = [tpl_a.format(args.b), tpl_a.format(args.c), tpl_b.format(args.a)]
+            others = [tpl_a.format(args.b), tpl_mid.format(args.c), tpl_b.format(args.a)]
             cw_list = [float(args.contrast_w), float(args.contrast_w), float(args.contrast_w) if args.contrast_all else 0.0]
         else:
             others = [tpl_a.format(args.b), tpl_b.format(args.a)]
@@ -166,7 +172,8 @@ def run(args) -> dict:
         contrast_w = torch.tensor(cw_list, device=dev)
 
     if args.init == "contour_b":
-        init_prompt = f"minimalist centered solid black ink silhouette of {args.b} on a pure white background, vector icon, no text, no frame"
+        target_outer = args.c if args.c else args.b
+        init_prompt = f"minimalist centered solid black ink silhouette of {target_outer} on a pure white background, vector icon, no text, no frame"
         init_img = guide.sample_image(init_prompt, negative_prompt=neg_str + ", border, frame, background, gray, texture, text", seed=args.seed)
         init_img.save(out / "init_b.png")
         pts0 = contour_init_from_image(init_img, args.strokes, args.stroke_points, args.seed).to(dev)
@@ -222,6 +229,17 @@ def run(args) -> dict:
             else:
                 idx = list(range(len(views)))
                 imgs = [ink_to_rgb(v) for v in views]
+            # Cosine LR decay in second half so curves settle smoothly as tau sharpens
+            if getattr(args, "lr_end_frac", 1.0) < 1.0 and ratio > 0.4:
+                frac = (ratio - 0.4) / 0.6
+                lr_cur = float(args.lr) * (
+                    float(args.lr_end_frac) + 0.5 * (1.0 - float(args.lr_end_frac)) * (1.0 + math.cos(math.pi * frac))
+                )
+                if hasattr(opt, "param_groups"):
+                    for pg in opt.param_groups:
+                        pg["lr"] = lr_cur
+                else:
+                    opt.lr = lr_cur
             # Anneal t_max down in the second half so fine artistic details lock in without late-stage noise
             t_max_cur = args.t_max
             if args.t_max_end > 0 and args.t_max_end < args.t_max and ratio > 0.4:
@@ -267,6 +285,7 @@ def run(args) -> dict:
                     contrast_w=None if contrast_w is None else contrast_w[ii],
                     contrast_mode=args.contrast_mode,
                     per_view=True,
+                    shared_t=bool(getattr(args, "shared_t", True)),
                 )
                 loss = losses_v.sum()
                 finite = bool(torch.isfinite(loss))
@@ -279,7 +298,12 @@ def run(args) -> dict:
                             (gv,) = torch.autograd.grad(losses_v[vi], strokes.points, retain_graph=vi < len(idx) - 1)
                             nv = gv.norm()
                             if bool(torch.isfinite(nv)) and float(nv) > 0:
-                                w_v = 1.0 if idx[vi] == 0 else float(args.bold_weight)
+                                if idx[vi] == 0:
+                                    w_v = 1.0
+                                elif args.c and idx[vi] == 2:
+                                    w_v = float(getattr(args, "c_weight", 1.0))
+                                else:
+                                    w_v = float(args.bold_weight)
                                 g_total.add_(gv * (w_v / nv))
                                 norms.append(float(nv))
                         if norms:
@@ -390,13 +414,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--optimizer", choices=["reparam", "adam"], default="reparam")
     p.add_argument("--reparam-lam", type=float, default=0.1)
     p.add_argument("--lr", type=float, default=0.005)
+    p.add_argument("--lr-end-frac", type=float, default=0.25, help="cosine LR decay target fraction in second half (1.0 = off)")
     p.add_argument("--clip", type=float, default=0.1)
     p.add_argument("--sds", choices=["nfsd", "sds"], default="nfsd")
+    p.add_argument("--shared-t", action="store_true", default=True, help="share diffusion timestep t across views")
+    p.add_argument("--no-shared-t", dest="shared_t", action="store_false")
     p.add_argument("--guidance", type=float, default=100.0)
     p.add_argument("--t-min", type=float, default=0.05)
     p.add_argument("--t-max", type=float, default=0.95)
     p.add_argument("--t-max-end", type=float, default=0.55, help="annealed t_max at end of optimization (0 = off)")
     p.add_argument("--template", choices=list(TEMPLATES_A), default="sos")
+    p.add_argument("--template-mid", choices=list(TEMPLATES_B), default="bold_ink")
     p.add_argument("--template-b", choices=list(TEMPLATES_B), default="silhouette")
     p.add_argument("--negative", default="sos")
     p.add_argument("--contrast-w", type=float, default=1.0, help="strength of A-vs-B contrast (0 = off)")
@@ -419,9 +447,12 @@ def build_parser() -> argparse.ArgumentParser:
                    help="Normalize per-view gradient norms so bold silhouette is not drowned by thin perimeter")
     p.add_argument("--no-balance-views", dest="balance_views", action="store_false")
     p.add_argument("--bold-weight", type=float, default=1.3, help="relative weight for bold view B when balancing")
+    p.add_argument("--c-weight", type=float, default=1.0, help="relative weight for bold view C in 3-phase mode")
     p.add_argument("--leak-rel", type=float, default=0.3)
     p.add_argument("--leak-margin", type=float, default=0.2)
     p.add_argument("--leak-blur", type=float, default=6.0)
+    p.add_argument("--leak-blur2", type=float, default=0.0, help="optional 2nd coarser Gaussian sigma for multi-scale anti-leak")
+    p.add_argument("--leak-scale", type=float, default=0.0, help="override CLIP softmax scale to prevent saturation (e.g. 20.0; 0 = native)")
     p.add_argument("--leak-adaptive", action="store_true")
     p.add_argument("--steps", type=int, default=1500)
     p.add_argument("--warmup", type=int, default=150)

@@ -587,6 +587,33 @@
       color: var(--ink-muted);
     }
 
+    /* Optimization Process Grid */
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .opt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .opt-card video {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+    }
+    .video-hint {
+      margin: 0.6rem 0 0;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--ink-subtle);
+    }
+
     /* Ablation & Evaluation Table */
     .ablation-fig {
       background: var(--surface);
@@ -703,6 +730,9 @@
       .comp-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
+      .opt-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .method-scroll img,
       .ablation-fig img {
         min-width: 0;
@@ -743,6 +773,7 @@
           <source src="./teaser.mp4?v=9" type="video/mp4">
         </video>
       </div>
+      <p class="video-hint">We recommend watching with sound on.</p>
     </div>
   </section>
 
@@ -932,8 +963,30 @@
     </div>
   </section>
 
+  <!-- Optimization Process -->
+  <section class="section" id="optimization">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Optimization Process</h2>
+        <p>Real training checkpoints from neutral gathered arcs (Step 0) to converged dual-weight illusions as temperature \(\tau\) anneals from \(3.5 \to 0.7\).</p>
+      </div>
+      <div class="opt-grid">
+        <div class="opt-card">
+          <video autoplay muted playsinline loop controls preload="metadata">
+            <source src="./opt_lotus_cat.mp4?v=1" type="video/mp4">
+          </video>
+        </div>
+        <div class="opt-card">
+          <video autoplay muted playsinline loop controls preload="metadata">
+            <source src="./opt_rose_rabbit.mp4?v=1" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Ablation & Quantitative Evaluation -->
-  <section class="section" id="ablation">
+  <section class="section section-band" id="ablation">
     <div class="wrap">
       <div class="sec-head">
         <h2>Ablation &amp; Evaluation</h2>

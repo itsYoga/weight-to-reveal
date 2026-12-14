@@ -94,7 +94,8 @@ class LowPassClipLeak:
     """Judges whether the thin view A (optionally low-pass blurred) already leaks concept B."""
 
     def __init__(self, device: torch.device, prompt_a: str, prompt_b: str,
-                 model_id: str = "openai/clip-vit-large-patch14"):
+                 model_id: str = "openai/clip-vit-large-patch14",
+                 temp_scale: float | None = None):
         from transformers import CLIPModel, CLIPTokenizer
         self.device = device
         self.model = CLIPModel.from_pretrained(model_id).to(device).eval()
@@ -107,11 +108,11 @@ class LowPassClipLeak:
             t = self.model.get_text_features(**ids)
             t = t if torch.is_tensor(t) else t.pooler_output
         self.text = F.normalize(t.float(), dim=-1)
-        self.scale = float(self.model.logit_scale.exp())
+        self.scale = float(temp_scale) if (temp_scale is not None and temp_scale > 0) else float(self.model.logit_scale.exp())
         self.mean = torch.tensor(CLIP_MEAN, device=device).view(1, 3, 1, 1)
         self.std = torch.tensor(CLIP_STD, device=device).view(1, 3, 1, 1)
 
-    def prob_b(self, rgb: torch.Tensor, blur_sigma: float = 0.0) -> torch.Tensor:
+    def _prob_b_single(self, rgb: torch.Tensor, blur_sigma: float = 0.0) -> torch.Tensor:
         x = gaussian_blur_rgb(rgb, blur_sigma).unsqueeze(0)
         x = F.interpolate(x, size=(224, 224), mode="bilinear", antialias=True, align_corners=False)
         x = (x - self.mean) / self.std
@@ -121,9 +122,18 @@ class LowPassClipLeak:
         f = F.normalize(f.float(), dim=-1)
         return torch.softmax(self.scale * f @ self.text.T, dim=-1)[0, 1]
 
+    def prob_b(self, rgb: torch.Tensor, blur_sigma: float | tuple[float, ...] = 0.0) -> torch.Tensor:
+        if isinstance(blur_sigma, (tuple, list)):
+            vals = [self._prob_b_single(rgb, float(s)) for s in blur_sigma]
+            return sum(vals) / len(vals)
+        return self._prob_b_single(rgb, float(blur_sigma))
+
 
 class FakeLeak:
     """Differentiable test stand-in (no model download)."""
 
-    def prob_b(self, rgb: torch.Tensor, blur_sigma: float = 0.0) -> torch.Tensor:
-        return (1.0 - gaussian_blur_rgb(rgb, blur_sigma)).mean() * 4.0
+    def prob_b(self, rgb: torch.Tensor, blur_sigma: float | tuple[float, ...] = 0.0) -> torch.Tensor:
+        if isinstance(blur_sigma, (tuple, list)):
+            vals = [(1.0 - gaussian_blur_rgb(rgb, float(s))).mean() * 4.0 for s in blur_sigma]
+            return sum(vals) / len(vals)
+        return (1.0 - gaussian_blur_rgb(rgb, float(blur_sigma))).mean() * 4.0
