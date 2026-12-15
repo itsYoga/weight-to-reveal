@@ -139,7 +139,7 @@ def run(args) -> dict:
     dev = pick_device(args.require_gpu)
     torch.manual_seed(args.seed)
 
-    guide = FakeGuidance(dev) if args.fake_sds else DiffusionGuidance(dev)
+    guide = FakeGuidance(dev) if args.fake_sds else DiffusionGuidance(dev, model_id=getattr(args, "sd_model", None))
     leak_model = None
     leak_model_c = None
     if args.leak_rel > 0:
@@ -417,6 +417,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--lr-end-frac", type=float, default=0.25, help="cosine LR decay target fraction in second half (1.0 = off)")
     p.add_argument("--clip", type=float, default=0.1)
     p.add_argument("--sds", choices=["nfsd", "sds"], default="nfsd")
+    p.add_argument("--sd-model", default=None, help="HuggingFace SD model id (default: SD 1.5; e.g. sd2-community/stable-diffusion-2-1-base)")
     p.add_argument("--shared-t", action="store_true", default=True, help="share diffusion timestep t across views")
     p.add_argument("--no-shared-t", dest="shared_t", action="store_false")
     p.add_argument("--guidance", type=float, default=100.0)

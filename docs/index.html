@@ -659,7 +659,7 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Ablation &amp; Evaluation</h2>
     <p class="has-text-centered has-text-grey-dark mb-5">
-      Controlled single-seed study on <em>a blooming lotus flower &rarr; a sitting cat</em> (1,200 steps) evaluated with a held-out <code>OpenCLIP ViT-H-14</code> encoder.
+      Visual ablation on <em>a blooming lotus flower &rarr; a sitting cat</em> (top) and <strong>3-pair mean quantitative evaluation</strong> across <em>lotus &rarr; cat</em>, <em>rose &rarr; rabbit</em>, and <em>bare tree &rarr; deer</em> using a held-out <code>OpenCLIP ViT-H-14</code> encoder.
     </p>
 
     <div class="ablation-fig">
@@ -670,7 +670,7 @@
       <table class="eval-table">
         <thead>
           <tr>
-            <th>Variant</th>
+            <th>Variant (3-Pair Mean)</th>
             <th class="num">Sim A (Thin)</th>
             <th class="num">Sim B (Bold)</th>
             <th class="num">WeightScore &uarr;</th>
@@ -681,49 +681,41 @@
         <tbody>
           <tr class="row-ours">
             <td>Full Method (Ours)</td>
-            <td class="num">0.338</td>
-            <td class="num">0.278</td>
-            <td class="num">1.000</td>
-            <td class="num">+1.000</td>
-            <td>Clean lotus petals &amp; solid fused cat silhouette</td>
+            <td class="num">0.301</td>
+            <td class="num">0.306</td>
+            <td class="num">0.979</td>
+            <td class="num">+0.993</td>
+            <td>Highest bold fidelity &amp; clean dual-view separation</td>
           </tr>
           <tr>
             <td>w/o Anti-Leak (\(\lambda_{\text{leak}} = 0\))</td>
-            <td class="num">0.313</td>
-            <td class="num">0.311</td>
-            <td class="num">0.997</td>
-            <td class="num">+0.996</td>
-            <td>Cat ears &amp; tail leak visibly into thin sketch</td>
+            <td class="num">0.296</td>
+            <td class="num">0.302</td>
+            <td class="num">0.878</td>
+            <td class="num">+0.928</td>
+            <td>Silhouette leaks into thin view (&minus;10.1% WeightScore)</td>
           </tr>
           <tr>
             <td>w/o Gap-Band (\(\lambda_{\text{gap}} = 0\))</td>
-            <td class="num">0.357</td>
-            <td class="num">0.285</td>
-            <td class="num">1.000</td>
+            <td class="num">0.333</td>
+            <td class="num">0.302</td>
+            <td class="num">0.999</td>
             <td class="num">+1.000</td>
-            <td>Ragged white hole opens on bold cat's back</td>
-          </tr>
-          <tr>
-            <td>w/o \(t_{\max}\) Anneal</td>
-            <td class="num">0.329</td>
-            <td class="num">0.265</td>
-            <td class="num">1.000</td>
-            <td class="num">+1.000</td>
-            <td>Lower fidelity &amp; softer detail on both views</td>
+            <td>Ragged interior holes open in bold silhouette</td>
           </tr>
           <tr>
             <td>Bold-Only Baseline</td>
-            <td class="num">0.195</td>
-            <td class="num">0.284</td>
+            <td class="num">0.168</td>
+            <td class="num">0.293</td>
             <td class="num">0.000</td>
             <td class="num">&minus;1.000</td>
-            <td>Reads as cat outline even at thin weight</td>
+            <td>Reads as bold outline even at thin weight</td>
           </tr>
         </tbody>
       </table>
     </div>
     <p class="has-text-centered is-size-7 has-text-grey mt-3">
-      Metrics computed with a held-out <code>OpenCLIP ViT-H-14 (laion2b_s32b_b79k)</code> model never used during optimization.
+      Averaged across 3 pairs (<em>lotus &rarr; cat</em>, <em>rose &rarr; rabbit</em>, <em>bare tree &rarr; deer</em>; 1,200 steps each) with a held-out <code>OpenCLIP ViT-H-14 (laion2b_s32b_b79k)</code> model never used during optimization.
       \(\text{WeightScore} = \min\!\big(P(y_A \mid I_{r_A}),\, P(y_B \mid I_{r_B})\big)\);
       \(\text{AntiLeak}_{\text{blur}} = P(y_A \mid G_\sigma * I_{r_A}) - P(y_B \mid G_\sigma * I_{r_A})\).
     </p>
